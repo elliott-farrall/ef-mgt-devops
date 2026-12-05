@@ -29,3 +29,9 @@ resource "google_billing_account_iam_member" "this" {
   role               = each.value.role
   member             = "serviceAccount:${google_service_account.this.email}"
 }
+
+resource "google_billing_account_iam_member" "billing_user" {
+  billing_account_id = var.billing_account_id
+  role               = "roles/billing.user"
+  member             = "serviceAccount:${google_service_account.this.email}"
+}
