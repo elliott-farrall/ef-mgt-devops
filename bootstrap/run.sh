@@ -147,6 +147,19 @@ else
   r "Created identity"
 fi
 
+t "1.8. Granting the mgt identity billing admin on ${GCP_BILLING_ID}"
+if gcloud billing accounts get-iam-policy "${GCP_BILLING_ID}" \
+  --format="json(bindings)" 2>/dev/null \
+  | jq -e --arg member "serviceAccount:${SA_EMAIL}" \
+      '.bindings[] | select(.role=="roles/billing.admin") | .members | index($member)' >/dev/null 2>&1; then
+  r "Billing admin already granted"
+else
+  gcloud billing accounts add-iam-policy-binding "${GCP_BILLING_ID}" \
+    --member="serviceAccount:${SA_EMAIL}" \
+    --role="roles/billing.admin" --quiet
+  r "Granted billing admin"
+fi
+
 # ══════════════════════════════════════════════════════════════════
 # Phase 2: Terraform Cloud — seed the org, workspace, credentials
 # ══════════════════════════════════════════════════════════════════

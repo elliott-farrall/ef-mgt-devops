@@ -326,6 +326,14 @@ recovery from scratch does not repeat them:
 - Third-party CLI wrappers drift from their own documentation (tfccli
   flags, yq output options); prefer the platform's own API for anything
   the script parses.
+- **Billing IAM recursion**: a run identity cannot grant billing roles to
+  itself. Project creation links the billing account
+  (`billing.resourceAssociations.create` via `roles/billing.user`), and
+  granting that role requires `billing.accounts.setIamPolicy`
+  (`roles/billing.admin`). The platform identity therefore must hold
+  billing admin **before** the first apply — the script grants it (phase
+  1.8); without it, the first project-creating apply fails with 403
+  `billing.accounts.setIamPolicy` denied.
 - **WIF condition deadlock**: the WIF provider's attribute condition is
   applied by Terraform — a wrong condition blocks the very apply that
   would fix it. Repair out-of-band with
