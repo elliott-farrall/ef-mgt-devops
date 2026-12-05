@@ -3,6 +3,7 @@ locals {
   landing_roles = ["roles/iam.serviceAccountUser", "roles/dns.admin"]
   platform_pairs = var.name == "mgt" ? { for pair in [
     { scope = "organization", role = "roles/resourcemanager.organizationAdmin" },
+    { scope = "organization", role = "roles/resourcemanager.projectCreator" },
     { scope = "billing", role = "roles/billing.costsManager" },
     { scope = "project:${var.landing_project_id}", role = "roles/owner" },
   ] : pair.role => pair } : {}
