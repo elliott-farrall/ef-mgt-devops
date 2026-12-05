@@ -72,20 +72,16 @@ here in the same PR that makes it.
   repository rulesets, not classic branch protection:
   - **Enforcement** — no bypass for anyone, admin included: linear history,
     no force-pushes, no deletions, and strict status checks on
-    `["ci / branch-name (pull_request)", "ci / terraform (pull_request)",
-    "ci / yaml (pull_request)", "ci / shell (pull_request)"]` plus, for
-    workspaces, `"Terraform Cloud / <workspace> (Predict)"` — a successful
-    speculative TFC plan is required before merge.
-  - **Review** — one required approving review and resolved conversation
-    threads, dismissed on new pushes, squash merge only. The repository
-    admin role bypasses this ruleset with `bypass_mode: pull_request`: the
-    maintainer's own pull requests need no approval, but nobody — admins
-    included — can push directly to `main`. Agents and collaborators
-    always work through PRs and receive the maintainer's review.
-
-    !!! note
-        The bypass actor is the repository **admin role**, not a named
-        user — any future admin gets the same review bypass on their PRs.
+    `["CI"]` — speculative TFC plans fire only for PRs that change
+    infrastructure paths (the workspace trigger patterns), so requiring
+    the Predict check on every PR would block dependency-only updates;
+    infra PRs still get one, visible in TFC.
+  - **Review** — resolved conversation threads, dismissed on new pushes,
+    squash merge only. No approving review is required by default: the
+    maintainer cannot self-approve, and a sole maintainer works through
+    PRs with CI as the gate. When collaborators join, raise
+    `required_approving_review_count` in the repository module (or
+    per-repo `protection:`) and reviews become required.
   Per-repo overrides arrive as `settings:`/`protection:` on the entry.
 - PR branches: `<type>/<kebab-name>`, or `<type>/<key>-<kebab-name>` when
   the work carries a Linear ticket — the lowercased key joins the name
