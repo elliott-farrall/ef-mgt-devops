@@ -87,6 +87,14 @@ resource "time_sleep" "pages_dns" {
   depends_on = [cloudflare_dns_record.this]
 }
 
+resource "github_repository_file" "readme" {
+  repository        = github_repository.this.name
+  file              = "README.md"
+  content           = "# ${github_repository.this.name}\n\nManaged by Terraform; see the platform repository for context."
+  branch            = "main"
+  overwrite_on_create = false
+}
+
 resource "github_repository_pages" "this" {
 
   depends_on     = [time_sleep.pages_dns]
