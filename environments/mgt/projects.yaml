@@ -13,3 +13,10 @@ projects:
       - billingbudgets
       - dns
       - compute
+  - name: web-rsch
+    type: app
+    description: Static website for academic research.
+    environments:
+      - dev
+    services:
+      - storage
