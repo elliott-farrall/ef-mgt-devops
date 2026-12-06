@@ -43,6 +43,8 @@ module "project" {
   tfc_project_ids            = each.value.tfc_project_ids
   folder_ids                 = each.value.folder_ids
   wif_providers              = each.value.wif_providers
+  wif_pool_ids               = each.value.wif_pool_ids
+  wif_provider_ids           = each.value.wif_provider_ids
   gcp_service_account_emails = each.value.gcp_service_account_emails
 
   depends_on = [module.environment]

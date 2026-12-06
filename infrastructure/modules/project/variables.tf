@@ -68,6 +68,17 @@ variable "wif_providers" {
   type        = map(string)
 }
 
+variable "wif_pool_ids" {
+  description = "WIF pool ID for each environment, keyed by environment."
+  type        = map(string)
+}
+
+variable "wif_provider_ids" {
+  description = "WIF provider ID for each environment, keyed by environment."
+  type        = map(string)
+}
+
+
 variable "gcp_service_account_emails" {
   description = "Service account email impersonated in each environment, keyed by environment."
   type        = map(string)
