@@ -31,8 +31,6 @@ records:
 # Importing these into control-plane state is a separate task (framework
 # review item: records.yaml parked pending a safe import); they exist in the
 # Cloudflare zone and are managed manually for now.
----
-# yaml-language-server: $schema=../../.schemas/environment/records.yaml
 # records:
 #  - name: elliott-farrall.phd
 #    zone: elliott-farrall.phd
