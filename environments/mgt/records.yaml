@@ -16,6 +16,11 @@ records:
     type: TXT
     content: hosting-site=ef-dev-web-rsch
     ttl: 3600
+  - name: www.research.elliott-farrall.phd
+    zone: elliott-farrall.phd
+    type: TXT
+    content: hosting-site=ef-dev-web-rsch
+    ttl: 3600
   - name: research.elliott-farrall.phd
     zone: elliott-farrall.phd
     type: A
