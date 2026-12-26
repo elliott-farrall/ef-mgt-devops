@@ -31,3 +31,13 @@ resource "google_project_iam_member" "tfc_sa_firebasehosting" {
 
   depends_on = [google_project.this]
 }
+
+resource "google_project_iam_member" "tfc_sa_firebase" {
+  for_each = local.deployments
+
+  project = google_project.this[each.key].project_id
+  role    = "roles/firebase.admin"
+  member  = "serviceAccount:${each.value.gcp_service_account_email}"
+
+  depends_on = [google_project.this]
+}
