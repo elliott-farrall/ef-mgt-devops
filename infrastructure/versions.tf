@@ -24,5 +24,4 @@ terraform {
     }
   }
 }
-# webhook probe #2 (post UI re-save)
-# webhook probe #3 (post reconnect)
+# webhook probe #4 (post unlock + reconnect)
