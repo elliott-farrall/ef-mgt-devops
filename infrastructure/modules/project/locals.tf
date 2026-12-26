@@ -34,7 +34,7 @@ locals {
       for variable in [
         { key = "environment", value = deployment.environment, category = "terraform", description = "Environment slot this workspace deploys." },
         { key = "TFC_GCP_PROVIDER_AUTH", value = "true", category = "env", description = "Enables HCP Terraform dynamic credentials for the Google provider in this run." },
-        { key = "TFC_GCP_PROJECT_NUMBER", value = regex("//iam.googleapis.com/projects/(\\d+)/", deployment.wif_provider), category = "env", description = "Project number of the landing project hosting the WIF pool — TFC builds the dynamic-credential audience from it." },
+        { key = "TFC_GCP_PROJECT_NUMBER", value = regexall("//iam.googleapis.com/projects/(\\d+)/", deployment.wif_provider)[0], category = "env", description = "Project number of the landing project hosting the WIF pool — TFC builds the dynamic-credential audience from it." },
         { key = "TFC_GCP_WORKLOAD_POOL_ID", value = deployment.wif_pool_id, category = "env", description = "WIF pool the dynamic credentials are issued from." },
         { key = "TFC_GCP_WORKLOAD_PROVIDER_ID", value = deployment.wif_provider_id, category = "env", description = "WIF provider the dynamic credentials are issued from." },
         { key = "TFC_GCP_RUN_SERVICE_ACCOUNT_EMAIL", value = deployment.gcp_service_account_email, category = "env", description = "Service account this run impersonates after workload identity token exchange." },
