@@ -1,4 +1,37 @@
 ---
+# --- Site DNS (ELL-11): research.* custom domains for the Firebase Hosting site ---
+#
+# These records only resolve once the research.* Azure NS delegation is
+# removed (the cutover gate); below that cut, Cloudflare stores but does not
+# serve them. Values are Firebase Hosting's standard edge + ownership
+# records; the child workspace registers the domains
+# (google_firebase_hosting_custom_domain, non-blocking) and the ownership
+# TXT must remain in place permanently (SSL renewal).
+# elliott-farrall.phd          TXT hosting-site=ef-dev-web-rsch  (ownership, permanent)
+# elliott-farrall.phd          A    199.36.158.100               (Firebase Hosting edge)
+# www.elliott-farrall.phd      A    199.36.158.100
+records:
+  - name: research.elliott-farrall.phd
+    zone: elliott-farrall.phd
+    type: TXT
+    content: hosting-site=ef-dev-web-rsch
+    ttl: 3600
+  - name: research.elliott-farrall.phd
+    zone: elliott-farrall.phd
+    type: A
+    content: 199.36.158.100
+    ttl: 300
+  - name: www.research.elliott-farrall.phd
+    zone: elliott-farrall.phd
+    type: A
+    content: 199.36.158.100
+    ttl: 300
+
+# --- Parked: pre-existing zone records (mail + verifications) ---
+# Importing these into control-plane state is a separate task (framework
+# review item: records.yaml parked pending a safe import); they exist in the
+# Cloudflare zone and are managed manually for now.
+---
 # yaml-language-server: $schema=../../.schemas/environment/records.yaml
 # records:
 #  - name: elliott-farrall.phd
