@@ -1,6 +1,6 @@
 locals {
   folder_roles  = ["roles/resourcemanager.projectCreator", "roles/editor", "roles/iam.workloadIdentityPoolAdmin", "roles/iam.serviceAccountAdmin"]
-  landing_roles = ["roles/iam.serviceAccountUser", "roles/dns.admin"]
+  landing_roles = ["roles/iam.serviceAccountUser", "roles/dns.admin", "roles/resourcemanager.projectIamAdmin"]
   platform_pairs = var.name == "mgt" ? { for pair in [
     { scope = "organization", role = "roles/resourcemanager.organizationAdmin" },
     { scope = "organization", role = "roles/resourcemanager.projectCreator" },
